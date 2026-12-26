@@ -3,7 +3,9 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\FrontController;
 
+//Dashbord Routes
 Route::get('/admin/products', [ProductController::class , 'index'])->name('admin.products.index');
 Route::get('/admin/products/create', [ProductController::class , 'create'])->name('admin.products.create');
 Route::post('/admin/products', [ProductController::class , 'store'])->name('admin.products.store');
@@ -18,3 +20,6 @@ Route::post('/categories', [CategoryController::class, 'store'])->name('admin.ca
 Route::get('/categories/{category}/edit', [CategoryController::class, 'edit'])->name('admin.categories.edit');
 Route::put('/categories/{category}', [CategoryController::class, 'update'])->name('admin.categories.update');
 Route::delete('/categories/{category}', [CategoryController::class, 'destroy'])->name('admin.categories.destroy');
+
+//front page Routes
+Route::get('/', [FrontController::class,'index']);

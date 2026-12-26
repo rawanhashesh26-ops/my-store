@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Http\Controllers;
 use App\Models\Product;
+use App\Models\Category;
 
 class ProductController extends Controller
 {
@@ -15,6 +16,7 @@ class ProductController extends Controller
     }
 
     public function create(){
+        $categories = Category::all();
         return view('admin.products.create' ,compact('categories'));
     }
 
@@ -25,6 +27,7 @@ class ProductController extends Controller
 
     public function edit(Product $product)
 {
+    $categories = Category::all();
     return view('admin.products.edit', compact('product','categories'));
 }
 
