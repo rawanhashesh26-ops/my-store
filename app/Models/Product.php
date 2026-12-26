@@ -7,9 +7,10 @@ use App\Models\Category;
 
 class Product extends Model
 {
-    protected $fillable = ['name',  'price','quantity', 'description', 'category_id'];
-    public function category() {
-        return $this->belongsTo(Category::class);
+    protected $fillable = ['name','image', 'price', 'quantity', 'description', 'category_id'];
+
+    public function productCategory()
+    {
+        return $this->belongsTo(Category::class, 'category_id');
     }
-    
 }
